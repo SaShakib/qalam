@@ -488,7 +488,7 @@ func recordKey(vk uint32, ctrl, anyAlt, alt, shift, win bool) bool {
 	case win || (!ctrl && !alt):
 		showMessage("Hold Ctrl or Alt (not the Windows key) with a key.\nBackspace: no shortcut.   Esc: cancel.")
 	default:
-		h := &Hotkey{VK: vk, Ctrl: ctrl, Alt: alt, Shift: shift}
+		h := &Hotkey{VK: vk, Ctrl: ctrl, Alt: anyAlt, Shift: shift}
 		for _, n := range hotkeyNames {
 			if n.Name != recording && settings.hotkey(n.Name) != nil && *settings.hotkey(n.Name) == *h {
 				showMessage(h.String() + " is already used for " + n.Title + ".\nPress another shortcut, or Esc to cancel.")

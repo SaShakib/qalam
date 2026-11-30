@@ -7,6 +7,7 @@ import (
 	"strings"
 	"sync"
 	"syscall"
+	"time"
 	"unsafe"
 
 	"qalam/engine"
@@ -421,10 +422,22 @@ func pasteQuranArtwork(text, font string) {
 		sendLines(text)
 		return
 	}
+	// Make sure the app the box opened over is the one receiving the paste; on
+	// some devices the box's no-activate window leaves a stale foreground.
+	if quranFg != 0 {
+		pSetForegroundWindow.Call(quranFg)
+		time.Sleep(50 * time.Millisecond)
+	}
 	sendInputs([]input{
 		{Type: inputKeyboard, WVk: vkControl, DwExtraInfo: qalamMark},
+	})
+	time.Sleep(25 * time.Millisecond)
+	sendInputs([]input{
 		{Type: inputKeyboard, WVk: 'V', DwExtraInfo: qalamMark},
 		{Type: inputKeyboard, WVk: 'V', DwFlags: keyUp, DwExtraInfo: qalamMark},
+	})
+	time.Sleep(25 * time.Millisecond)
+	sendInputs([]input{
 		{Type: inputKeyboard, WVk: vkControl, DwFlags: keyUp, DwExtraInfo: qalamMark},
 	})
 }
