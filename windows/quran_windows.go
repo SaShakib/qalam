@@ -205,7 +205,13 @@ func shown(s string) string {
 	return s
 }
 
-func isKFGQPC() bool { return strings.Contains(strings.ToUpper(quranFamily), "KFGQPC") }
+func isKFGQPC() bool {
+	name := strings.ToUpper(quranFamily)
+	if name == "" {
+		name = strings.ToUpper(settings.quranFontName())
+	}
+	return strings.Contains(name, "KFGQPC") || strings.Contains(name, "HAFS")
+}
 
 // ---------- Opening, closing, keys ----------
 
