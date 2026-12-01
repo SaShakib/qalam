@@ -896,8 +896,19 @@ struct BoxSearchField: NSViewRepresentable {
             }
             let shown = parent.text
             var latin = parent.latin
-            if s.hasPrefix(shown), case let added = String(s.dropFirst(shown.count)), !added.isEmpty,
-               added.allSatisfy({ $0.isASCII }), latin.isEmpty == shown.isEmpty || shown.isEmpty {
+            // The field is right-to-left for Arabic, so a newly typed Latin letter
+            // may appear before the converted text instead of after it. Accept the
+            // added letter in either position.
+            let added: String
+            if s.hasPrefix(shown) {
+                added = String(s.dropFirst(shown.count))
+            } else if s.hasSuffix(shown), s.count > shown.count {
+                added = String(s.dropLast(shown.count))
+            } else {
+                added = ""
+            }
+            if !added.isEmpty, added.allSatisfy({ $0.isASCII }),
+               latin.isEmpty == shown.isEmpty || shown.isEmpty {
                 latin += added                           // typed at the end
             } else if !latin.isEmpty, shown.hasPrefix(s), s.count < shown.count {
                 latin.removeLast()                       // Backspace: the last Latin key goes
