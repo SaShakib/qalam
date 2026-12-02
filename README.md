@@ -87,7 +87,7 @@ While you type, the word is shown underlined (macOS) or in a small preview box (
 
 ## Fonts
 
-Qalam includes **Scheherazade New** (SIL, the default Arabic font) and **KFGQPC HAFS Uthmanic Script** (the Madinah mushaf font from the [King Fahd Complex](https://fonts.qurancomplex.gov.sa/), the default for Qur'an text), and installs both for every app: automatically with the Mac `.pkg`, `install.sh` and the Windows installer, or with **Install fonts for all apps** in the setup. The Mac app also includes Noto Naskh Arabic, Amiri Quran and Noto Sans Arabic. Font licences are in `fonts/`. More: [docs/fonts.md](docs/fonts.md).
+Qalam includes **Scheherazade New** (SIL, the default Arabic font), **KFGQPC HAFS Uthmanic Script** (the Madinah mushaf font from the [King Fahd Complex](https://fonts.qurancomplex.gov.sa/), the default for Qur'an text) and **KFGQPC Uthman Taha Naskh** (the same complex's Uthman Taha text face), and installs them for every app: automatically with the Mac `.pkg`, `install.sh` and the Windows installer, or with **Install fonts for all apps** in the setup. The Mac app also includes Noto Naskh Arabic, Amiri Quran and Noto Sans Arabic. Font licences are in `fonts/`. More: [docs/fonts.md](docs/fonts.md).
 
 ## Build from source
 
@@ -123,7 +123,7 @@ make release
 
 ## Licence and code signing
 
-Qalam is free software under the **GNU General Public License v3.0** ([LICENSE](LICENSE)). The fonts in `fonts/` keep their own licences (SIL Open Font License, and the King Fahd Complex licence for KFGQPC Hafs).
+Qalam is free software under the **GNU General Public License v3.0** ([LICENSE](LICENSE)). The fonts in `fonts/` keep their own licences (SIL Open Font License, and the King Fahd Complex licence for the KFGQPC fonts).
 
 Windows code signing: free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/) (being set up; releases are signed once it's approved). See the [code signing policy](docs/code-signing-policy.md), which also covers privacy (Qalam collects no data).
 

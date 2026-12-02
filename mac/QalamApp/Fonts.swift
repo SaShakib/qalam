@@ -1,8 +1,8 @@
 import AppKit
 import CoreText
 
-/// Arabic fonts: four open-licence fonts ship inside the app, and KFGQPC Hafs when it's in fonts/ at build
-/// time; an installed KFGQPC Hafs is found too.
+/// Arabic fonts: four open-licence fonts ship inside the app, plus KFGQPC Hafs and KFGQPC Uthman
+/// Taha Naskh when they're in fonts/ at build time; an installed KFGQPC Hafs is found too.
 enum ArabicFonts {
     struct Choice: Identifiable {
         var id: String { family }
@@ -14,6 +14,7 @@ enum ArabicFonts {
         Choice(family: "Scheherazade New", note: "SIL, large and very readable harakat"),
         Choice(family: "Noto Naskh Arabic", note: "clear naskh"),
         Choice(family: "Amiri Quran", note: "classic mushaf style"),
+        Choice(family: "KFGQPC Uthman Taha Naskh", note: "Qur'an Complex, Uthman Taha naskh"),
         Choice(family: "Noto Sans Arabic", note: "modern sans-serif"),
     ]
 

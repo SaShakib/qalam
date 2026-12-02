@@ -79,7 +79,7 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 Type: filesandordirs; Name: "{localappdata}\Qalam"
 
 [Run]
-; The Arabic fonts (SIL Scheherazade New, and KFGQPC Hafs when included) for every app, for this user.
+; The Arabic fonts (SIL Scheherazade New and the KFGQPC fonts when included) for every app, for this user.
 Filename: "{app}\Qalam.exe"; Parameters: "--install-fonts"; StatusMsg: "Installing the Arabic fonts..."; Flags: runhidden waituntilterminated
 Filename: "{app}\Qalam.exe"; Description: "Start Qalam now and set it up"; Flags: nowait postinstall skipifsilent
 

@@ -8,8 +8,9 @@ import (
 )
 
 // The Arabic fonts Qalam carries (assets/fonts): Scheherazade New, Amiri Quran, Noto Naskh Arabic,
-// Noto Sans Arabic, and KFGQPC Hafs (the Madinah mushaf font). Qalam can install them for every
-// app (including Illustrator), while its typing box continues to use Scheherazade New.
+// Noto Sans Arabic, KFGQPC Hafs (the Madinah mushaf font) and KFGQPC Uthman Taha Naskh (the Qur'an
+// Complex's Uthman Taha text face). Qalam can install them for every app (including Illustrator),
+// while its typing box continues to use Scheherazade New.
 
 type bundledFont struct {
 	File string // e.g. ScheherazadeNew.ttf
@@ -19,12 +20,14 @@ type bundledFont struct {
 
 // knownFontNames gives the family name of the fonts we expect; others use their file name.
 var knownFontNames = map[string]string{
-	"scheherazadenew": "Scheherazade New",
-	"amiriquran":      "Amiri Quran",
-	"notonaskharabic": "Noto Naskh Arabic",
-	"notosansarabic":  "Noto Sans Arabic",
-	"uthmanichafs":    "KFGQPC HAFS Uthmanic Script",
-	"kfgqpchafs":      "KFGQPC HAFS Uthmanic Script",
+	"scheherazadenew":       "Scheherazade New",
+	"amiriquran":            "Amiri Quran",
+	"notonaskharabic":       "Noto Naskh Arabic",
+	"notosansarabic":        "Noto Sans Arabic",
+	"uthmanichafs":          "KFGQPC HAFS Uthmanic Script",
+	"kfgqpchafs":            "KFGQPC HAFS Uthmanic Script",
+	"kfgqpcuthmantahanaskh": "KFGQPC Uthman Taha Naskh",
+	"uthmantahanaskh":       "KFGQPC Uthman Taha Naskh",
 }
 
 func fontName(file string) string {
@@ -38,10 +41,26 @@ func fontName(file string) string {
 	return base
 }
 
-// isQuranFont: KFGQPC Hafs.
+// isQuranFont: a KFGQPC Qur'an font (Hafs or Uthman Taha Naskh).
 func isQuranFont(f bundledFont) bool {
 	u := strings.ToUpper(f.File + f.Name)
 	return strings.Contains(u, "KFGQPC") || strings.Contains(u, "HAFS")
+}
+
+// quranHafsFont is the KFGQPC Hafs font. The app window's Qur'an page always uses it: the page
+// applies the three-mark swap (quran.ForKFGQPC), which is correct for Hafs, not for Uthman Taha.
+func quranHafsFont(fonts []bundledFont) *bundledFont {
+	for i := range fonts {
+		if strings.Contains(strings.ToUpper(fonts[i].File+fonts[i].Name), "HAFS") {
+			return &fonts[i]
+		}
+	}
+	for i := range fonts {
+		if isQuranFont(fonts[i]) {
+			return &fonts[i]
+		}
+	}
+	return nil
 }
 
 // quranFontChoices are deliberately bundled choices, rather than arbitrary installed fonts:

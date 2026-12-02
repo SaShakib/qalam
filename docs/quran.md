@@ -79,11 +79,13 @@ The shortcut can be changed in **Qalam → Settings → Shortcuts** on the Mac (
 - In Chrome-based apps the same invisible fix as for typing keeps اللَّه from turning into the font's ligature.
 - The box is sized for the screen it opens on (its DPI), and Bangla translations show in Nirmala UI.
 
-The box defaults to **KFGQPC HAFS Uthmanic Script** and also offers Amiri Quran and Noto Naskh Arabic.
-Normal insertion is plain editable Unicode, so its final appearance follows the receiving app's font. When
-KFGQPC is selected, Qalam automatically uses that font's compatible forms for the three Tanzil marks it
-otherwise draws as dotted circles; all other Uthmani and waqf signs remain unchanged. Install the chosen
-font from **Setup & settings… → Fonts** on Windows before using it independently in Illustrator.
+The box defaults to **KFGQPC HAFS Uthmanic Script** and also offers Amiri Quran, Noto Naskh Arabic and
+**KFGQPC Uthman Taha Naskh**. Normal insertion is plain editable Unicode, so its final appearance follows
+the receiving app's font. When **KFGQPC Hafs** is selected, Qalam automatically uses that font's compatible
+forms for the three Tanzil marks it otherwise draws as dotted circles; all other Uthmani and waqf signs
+remain unchanged. **KFGQPC Uthman Taha Naskh** is the Qur'an Complex's Uthman Taha text face; its character
+set is smaller than the Madinah-mushaf font, so keep Hafs selected for a complete Uthmani text. Install the
+chosen font from **Setup & settings… → Fonts** on Windows before using it independently in Illustrator.
 
 **Paste as artwork** is a separate saved option. It places a rendered image and the Unicode text on the
 clipboard. Illustrator and rich Chrome editors can paste the image, making its appearance independent of

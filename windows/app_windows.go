@@ -39,10 +39,8 @@ func appServer() *setupServer {
 	}
 	srv := newSetupServer(appHost{}, setupHTML, previewFont)
 	srv.shell, srv.guide, srv.quran = appHTML, guidePage(guideHTML), quranLibrary
-	for _, f := range fonts {
-		if isQuranFont(f) {
-			srv.quranFont = f.Data
-		}
+	if f := quranHafsFont(fonts); f != nil {
+		srv.quranFont = f.Data
 	}
 	if err := srv.listen(); err != nil {
 		messageBox("Could not open Qalam's window: "+err.Error(), "Qalam", mbIconInfo)

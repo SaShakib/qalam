@@ -194,7 +194,7 @@ enum QuranInserter {
     }
 
     private static func displayText(_ text: String, font: String) -> String {
-        font.uppercased().contains("KFGQPC") ? QuranLibrary.forKFGQPC(text) : text
+        font.uppercased().contains("HAFS") ? QuranLibrary.forKFGQPC(text) : text
     }
 
     private static func paste(_ text: String, font: String? = nil, artwork: Bool = false) {
@@ -684,7 +684,7 @@ struct QuranBoxView: View {
     }
 
     private func shown(_ s: String) -> String {
-        quranFontName.uppercased().contains("KFGQPC") ? QuranLibrary.forKFGQPC(s) : s
+        quranFontName.uppercased().contains("HAFS") ? QuranLibrary.forKFGQPC(s) : s
     }
 
     /// The translation with the searched words in the accent colour, starting a few words before the first.

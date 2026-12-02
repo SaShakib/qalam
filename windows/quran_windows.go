@@ -199,18 +199,20 @@ func qs(px int32) int32 {
 
 // shown: the āyah as drawn (KFGQPC Hafs needs three marks swapped, see quran.ForKFGQPC).
 func shown(s string) string {
-	if isKFGQPC() {
+	if needsKFGQPCMarks() {
 		return quran.ForKFGQPC(s)
 	}
 	return s
 }
 
-func isKFGQPC() bool {
+// needsKFGQPCMarks: only the KFGQPC Hafs font draws the three Tanzil marks as a dotted circle.
+// The KFGQPC Uthman Taha Naskh text font has none of those glyphs, so it is left as it is.
+func needsKFGQPCMarks() bool {
 	name := strings.ToUpper(quranFamily)
 	if name == "" {
 		name = strings.ToUpper(settings.quranFontName())
 	}
-	return strings.Contains(name, "KFGQPC") || strings.Contains(name, "HAFS")
+	return strings.Contains(name, "HAFS")
 }
 
 // ---------- Opening, closing, keys ----------
@@ -409,9 +411,9 @@ func insertChosen() {
 	if typingOptions().BlockAllahLigature {
 		text = engine.BlockAllahLigature(text)
 	}
-	// KFGQPC draws three Tanzil source marks as dotted circles. Insert the compatible
-	// equivalents as normal editable Unicode, matching Qalam's own KFGQPC preview.
-	if strings.Contains(strings.ToUpper(settings.quranFontName()), "KFGQPC") {
+	// KFGQPC Hafs draws three Tanzil source marks as dotted circles. Insert the compatible
+	// equivalents as normal editable Unicode, matching Qalam's own KFGQPC Hafs preview.
+	if strings.Contains(strings.ToUpper(settings.quranFontName()), "HAFS") {
 		text = quran.ForKFGQPC(text)
 	}
 	if settings.QuranArtwork {

@@ -241,7 +241,7 @@ struct QuranView: View {
 
     /// The Qur'an font picked in Settings; KFGQPC Hafs needs three marks swapped (see QuranLibrary.forKFGQPC).
     private func shown(_ s: String) -> String {
-        app.quranFontName.uppercased().contains("KFGQPC") ? QuranLibrary.forKFGQPC(s) : s
+        app.quranFontName.uppercased().contains("HAFS") ? QuranLibrary.forKFGQPC(s) : s
     }
 
     // MARK: Copy (plain text, plus rich text in the Qur'an font for Pages, Word, Notes…)

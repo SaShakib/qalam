@@ -1,6 +1,6 @@
 cask "qalam" do
-  version "1.4.4"
-  sha256 "6c9c191e4b89bb7c3c41d802146fe5fd2524ff67342a116cd37dd1d838d85001"
+  version "1.4.8"
+  sha256 "ec963e80a10d0f16168dad36d334d6bcdc9aeb079ed8d6d94014182aa37c1ad8"
 
   url "https://github.com/SaShakib/qalam/releases/download/v#{version}/Qalam-mac.zip"
   name "Qalam"
