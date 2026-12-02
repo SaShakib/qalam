@@ -8,7 +8,7 @@ if [ -n "$home" ]; then
   rm -rf "$home/Library/Input Methods/QalamInput.app" "$home/Applications/Qalam.app"
 fi
 
-# Fonts for every app (Pages, Word…): SIL Scheherazade New, and KFGQPC Hafs when it's included.
+# Fonts for every app (Pages, Word…): SIL Scheherazade New and the bundled KFGQPC fonts.
 if [ -n "$home" ] && [ "$user" != "root" ]; then
   sudo -u "$user" mkdir -p "$home/Library/Fonts"
   for f in /Applications/Qalam.app/Contents/Resources/Fonts/ScheherazadeNew*.ttf /Applications/Qalam.app/Contents/Resources/Fonts/*KFGQPC*.ttf /Applications/Qalam.app/Contents/Resources/Fonts/*Hafs*.ttf; do
